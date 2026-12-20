@@ -15,7 +15,13 @@
   /* ---------------------------------------------------------
      Intro: reveal once fonts + hero art are ready
      --------------------------------------------------------- */
-  const heroImages = ['assets/img/hero/find-placeholder/sky.webp', 'assets/img/hero/building.webp', 'assets/img/hero/find-placeholder/cloud.webp'];
+  const narrow = matchMedia('(max-width: 600px)');
+  function setHouseSource() {
+    document.querySelectorAll('[data-house-img]').forEach(el => el.setAttribute('href', narrow.matches ? 'assets/mobile/building.webp' : el.dataset.desktop));
+  }
+  setHouseSource();
+  narrow.addEventListener('change', setHouseSource);
+  const heroImages = Array.from(document.querySelectorAll('.hero__back img, .hero__cloud img, [data-house-img]'), el => el.currentSrc || el.getAttribute('href') || el.src);
   const imgReady = (src) => new Promise((res) => { const i = new Image(); i.onload = i.onerror = res; i.src = src; });
   const ready = Promise.all([document.fonts ? document.fonts.ready : null, ...($('[data-hero]') ? heroImages : []).map(imgReady)]);
   Promise.race([ready, new Promise((r) => setTimeout(r, 1400))]).then(() => {

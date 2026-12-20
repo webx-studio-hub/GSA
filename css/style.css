@@ -46,7 +46,7 @@ body {
   text-rendering: optimizeLegibility;
   overflow-x: clip;
 }
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
@@ -1872,7 +1872,7 @@ h1, h2, h3, p { margin: 0; }
   html { scroll-behavior: auto; }
   .hero { height: auto; }
   .hero__sticky { position: relative; height: 100vh; height: 100svh; }
-  .hero__overlap { display: none; }
+  .hero__overlap, .hero::after { display: none; }
   .statement { margin-top: 0; padding-top: clamp(5rem, 10vw, 9rem); }
   [data-reveal], [data-intro], .js .eyebrow__line, .js .eyebrow__text { opacity: 1 !important; transform: none !important; transition: none !important; }
   .hero__title .line > span, .page-hero__title .line > span { transform: none !important; }
